@@ -1,0 +1,237 @@
+// ─── Layout ───────────────────────────────────────────────────────────────────
+@use 'mixins' as *;
+
+// ── App shell ──────────────────────────────────────────────
+.app-wrap {
+  min-height: 100vh;
+  @include flex-col;
+  background: linear-gradient(180deg, #f7faff 0%, #f3f7fd 100%);
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  padding: 40px 24px 56px;
+  @include flex-col;
+  align-items: center;
+
+  > div {
+    width: 100%;
+    max-width: 1120px;
+  }
+}
+
+.footer {
+  background: var(--surface);
+  border-top: 1px solid #dbe5f1;
+  padding: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+// ── Navbar ─────────────────────────────────────────────────
+.navbar {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(219, 234, 254, 0.9);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+}
+
+.navbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.topbar-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 14px 0 10px;
+  border-bottom: 1px solid #f1f4f8;
+}
+
+.topbar-left  { display: flex; align-items: center; gap: 8px; justify-self: start; }
+.topbar-right { display: flex; align-items: center; justify-self: end; }
+.topbar-row .brand { justify-self: center; }
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.tabs-scroll {
+  display: flex;
+  overflow-x: auto;
+  flex: 1;
+  min-width: 0;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.tab-btn {
+  padding: 16px 12px;
+  font-weight: 600;
+  font-size: 13px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  color: #4b5563;
+  @include transition(color, border-color);
+
+  &.active {
+    border-bottom-color: var(--primary);
+    color: var(--primary);
+  }
+}
+
+.nav-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.year-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.year-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  background: var(--surface);
+  border: 1px solid #cfe0ff;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  z-index: 30;
+  min-width: 140px;
+  overflow: hidden;
+}
+
+.year-option {
+  width: 100%;
+  text-align: left;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--surface);
+  color: #374151;
+  border: none;
+  cursor: pointer;
+  @include transition(background);
+
+  &:hover { background: #f8fbff; }
+
+  &.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  span { font-size: 11px; color: var(--text-muted); }
+}
+
+// ── Page header ────────────────────────────────────────────
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+.page-sub {
+  color: #6b7280;
+  font-size: 15px;
+  margin-bottom: 28px;
+  text-align: center;
+
+  strong { color: var(--primary); }
+}
+
+// ── Card ───────────────────────────────────────────────────
+.card {
+  background: var(--surface);
+  border: 1px solid #e6edf7;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  @include transition(transform, box-shadow, border-color);
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+
+  &.border-green { border-color: #dcefe1; }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+
+    &.blue  { color: var(--primary); }
+    &.green { color: var(--success); }
+  }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #374151;
+  }
+
+  .form-stack {
+    max-width: 460px;
+    margin: 8px auto 0;
+  }
+}
+
+// ── Grid layouts ───────────────────────────────────────────
+.two-col {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.two-col-3 {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  @include flex-col;
+  gap: 24px;
+  align-items: stretch;
+
+  > .card:first-child {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+.col-span-2 { grid-column: span 1; }

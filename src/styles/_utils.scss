@@ -1,0 +1,88 @@
+// ─── Utilities ────────────────────────────────────────────────────────────────
+@use 'mixins' as *;
+
+// ── State ──────────────────────────────────────────────────
+.loading {
+  @include flex-center;
+  height: 100vh;
+  background: #eff6ff;
+  font-weight: 600;
+}
+
+.empty      { color: var(--text-muted); font-size: 14px; }
+.disabled   { opacity: 0.5; pointer-events: none; }
+.strikethrough { text-decoration: line-through; color: #9ca3af; }
+
+// ── Text helpers ───────────────────────────────────────────
+.hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.bold      { font-weight: 700; }
+.green     { color: var(--success); }
+.red       { color: var(--danger); }
+.blue-text { color: var(--primary); }
+
+// ── Layout helpers ─────────────────────────────────────────
+.flex-1  { flex: 1; }
+.w-full  { width: 100%; }
+.stack   { @include flex-col; gap: 16px; }
+
+// ── Spacing ────────────────────────────────────────────────
+.mt2  { margin-top: 8px; }
+.mt4  { margin-top: 16px; }
+.mb8  { margin-bottom: 32px; }
+.ml2  { margin-left: 8px; }
+
+// ── Dividers ───────────────────────────────────────────────
+.border-top {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+// ── Field ──────────────────────────────────────────────────
+.field {
+  @include flex-col;
+  gap: 8px;
+  width: 100%;
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+  }
+}
+
+// ── Form stack ─────────────────────────────────────────────
+.form-stack {
+  @include flex-col;
+  gap: 14px;
+}
+
+// ── Section label ──────────────────────────────────────────
+.section-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+  margin-bottom: 8px;
+
+  &.blue  { color: var(--primary); }
+  &.green { color: var(--success); }
+}
+
+// ── Check label ────────────────────────────────────────────
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #374151;
+}
+
+// ── SR only ────────────────────────────────────────────────
+.sr-only { @include sr-only; }

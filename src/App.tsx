@@ -12,7 +12,6 @@ import {
   Settings,
   X,
 } from 'lucide-react';
-import './App.css';
 
 type Lang = 'it' | 'en';
 type CountryCode = 'ITA' | 'OTHER';

@@ -1,0 +1,37 @@
+// ─── Base ─────────────────────────────────────────────────────────────────────
+@use 'mixins' as *;
+
+body {
+  font-family: var(--font-base);
+  background: linear-gradient(180deg, #f7faff 0%, #f3f7fd 100%);
+  color: var(--text);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  @include focus-ring;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+// ── Scrollbar ──────────────────────────────────────────────
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 999px;
+  @include transition(background);
+
+  &:hover { background: rgba(0, 0, 0, 0.18); }
+}
+
+// ── Selection ──────────────────────────────────────────────
+::selection {
+  background: rgba(53, 106, 230, 0.12);
+  color: var(--text);
+}

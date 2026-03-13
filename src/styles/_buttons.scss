@@ -1,0 +1,174 @@
+// ─── Buttons ──────────────────────────────────────────────────────────────────
+@use 'mixins' as *;
+
+// ── Shared shadow lift (primary CTA group) ────────────────
+%btn-lift {
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.16);
+  @include transition(transform, box-shadow, background);
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.2);
+  }
+}
+
+// ── btn-add ────────────────────────────────────────────────
+.btn-add {
+  @extend %btn-lift;
+  @include btn-base;
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+
+  &.blue,
+  &.red {
+    background: var(--primary);
+    color: #fff;
+
+    &:hover { background: var(--primary-strong); }
+  }
+}
+
+// ── btn-primary ────────────────────────────────────────────
+.btn-primary {
+  @extend %btn-lift;
+  @include btn-base;
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--primary);
+  color: #fff;
+
+  &:hover { background: var(--primary-strong); }
+}
+
+// ── btn-primary-sm / btn-green-sm ──────────────────────────
+%btn-sm-base {
+  @include btn-base(36px);
+  padding: 8px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+
+  &.full { width: 100%; }
+}
+
+.btn-primary-sm {
+  @extend %btn-sm-base;
+  background: var(--primary);
+  color: #fff;
+
+  &:hover { background: var(--primary-strong); }
+}
+
+.btn-green-sm {
+  @extend %btn-sm-base;
+  background: #4ca552;
+  color: #fff;
+
+  &:hover { background: #3e9145; }
+}
+
+// ── btn-secondary ──────────────────────────────────────────
+.btn-secondary {
+  @include btn-base;
+  flex: 1;
+  padding: 10px 14px;
+  background: #f3f5f8;
+  color: #374151;
+  font-size: 14px;
+
+  &:hover { background: #e9edf3; }
+}
+
+// ── cta-btn ────────────────────────────────────────────────
+.cta-btn {
+  @extend %btn-lift;
+  @include btn-base(56px);
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 14px;
+  font-size: 18px;
+
+  &:hover { background: var(--primary-strong); }
+}
+
+// ── btn-danger ─────────────────────────────────────────────
+.btn-danger {
+  @include btn-base(46px);
+  width: 100%;
+  padding: 10px 14px;
+  color: var(--danger);
+  background: transparent;
+  border: 1px solid #f3b7b7;
+  font-weight: 600;
+  font-size: 13px;
+
+  &:hover { background: #fff6f6; }
+}
+
+// ── btn-signout ────────────────────────────────────────────
+.btn-signout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--danger);
+  background: none;
+  border: none;
+  @include transition(opacity);
+
+  &:hover { opacity: 0.85; }
+}
+
+// ── btn-upgrade ────────────────────────────────────────────
+.btn-upgrade {
+  padding: 8px 14px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+// ── del-btn ────────────────────────────────────────────────
+.del-btn {
+  @include flex-center;
+  color: #c0c8d4;
+  background: none;
+  border: none;
+  padding: 4px;
+  @include transition(color, transform);
+
+  &:hover {
+    color: var(--danger);
+    transform: scale(1.04);
+  }
+}
+
+// ── link-btn ───────────────────────────────────────────────
+.link-btn {
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: underline;
+  padding: 0;
+  cursor: pointer;
+}
+
+// ── flag-btn ───────────────────────────────────────────────
+.flag-btn {
+  @include flex-center;
+  background: none;
+  border: none;
+  padding: 0;
+  line-height: 0;
+  cursor: pointer;
+}

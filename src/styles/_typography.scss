@@ -1,0 +1,11 @@
+// ─── Typography ───────────────────────────────────────────────────────────────
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400;500;600;700&display=swap');
+
+.brand {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 15px;
+  color: #556074;
+  letter-spacing: 0.08em;
+}
