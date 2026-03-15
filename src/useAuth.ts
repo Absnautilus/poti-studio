@@ -4,6 +4,8 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   sendPasswordResetEmail,
   signOut,
   type User,
@@ -15,6 +17,8 @@ export function useAuth() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    getRedirectResult(auth).catch(console.error);
+
     const unsub = onAuthStateChanged(auth, (u) => {
       setUser(u);
       setLoading(false);
@@ -28,8 +32,11 @@ export function useAuth() {
   const registerEmail = (email: string, password: string) =>
     createUserWithEmailAndPassword(auth, email, password);
 
-  const loginGoogle = () =>
-    signInWithPopup(auth, googleProvider);
+  const loginGoogle = () => {
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+    if (isMobile) return signInWithRedirect(auth, googleProvider);
+    return signInWithPopup(auth, googleProvider);
+  };
 
   const resetPassword = (email: string) =>
     sendPasswordResetEmail(auth, email);
