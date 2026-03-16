@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poti Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       OVERLAY PANEL — About / Contact
+  ════════════════════════════════════════ -->
+  <div id="overlay" class="overlay" aria-hidden="true">
+    <button class="overlay__close" id="overlayClose" aria-label="Close">&#215;</button>
+
+    <!-- About content -->
+    <div class="overlay__content" id="panelAbout">
+      <p class="overlay__label">About</p>
+      <p class="overlay__text">Independent studio building<br>focused digital applications.</p>
+    </div>
+
+    <!-- Contact content -->
+    <div class="overlay__content" id="panelContact">
+      <p class="overlay__label">Contact</p>
+      <ul class="contact-list">
+        <li>
+          <span class="contact-list__type">Email</span>
+          <a href="mailto:hello@potistudio.com" class="contact-list__value">hello@potistudio.com</a>
+        </li>
+        <li>
+          <span class="contact-list__type">Instagram</span>
+          <a href="https://instagram.com/potistudio" target="_blank" rel="noopener" class="contact-list__value">instagram.com/potistudio</a>
+        </li>
+        <li>
+          <span class="contact-list__type">LinkedIn</span>
+          <a href="https://linkedin.com/company/potistudio" target="_blank" rel="noopener" class="contact-list__value">linkedin.com/company/potistudio</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       MAIN — centred layout
+  ════════════════════════════════════════ -->
+  <main class="stage">
+
+    <!-- Top nav: About | Contact -->
+    <nav class="top-nav" aria-label="Primary navigation">
+      <button class="nav-link" id="btnAbout" data-panel="panelAbout">About</button>
+      <span class="nav-divider" aria-hidden="true">|</span>
+      <button class="nav-link" id="btnContact" data-panel="panelContact">Contact</button>
+    </nav>
+
+    <!-- Logo -->
+    <h1 class="logo">Poti Studio</h1>
+
+    <!-- Products dropdown -->
+    <div class="products-wrap" id="productsWrap">
+      <button class="products-trigger" id="productsTrigger" aria-haspopup="true" aria-expanded="false">
+        Products
+      </button>
+
+      <ul class="products-dropdown" id="productsDropdown" role="menu">
+        <li role="menuitem"><a href="#" class="product-link">The Planner</a></li>
+        <li role="menuitem"><a href="#" class="product-link">Guest Flow</a></li>
+        <li role="menuitem"><a href="#" class="product-link">Veneticum</a></li>
+      </ul>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
