@@ -27,6 +27,7 @@
 
 html, body {
   height: 100%;
+  overflow: hidden;
 }
 
 body {
@@ -60,12 +61,14 @@ ul {
    MAIN STAGE — full-viewport centred column
 ════════════════════════════════════════ */
 .stage {
+  position: relative;
+  z-index: 10;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2.4rem;          /* space between nav · logo · products */
+  gap: 2.4rem;
   padding: 3rem 1.5rem;
 }
 
@@ -101,15 +104,42 @@ ul {
 }
 
 /* ═══════════════════════════════════════
-   LOGO
+   LOGO — POTI [icon] STUDIO
 ════════════════════════════════════════ */
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
   font-size: clamp(2.6rem, 9vw, 5.5rem);
   font-weight: 200;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   line-height: 1;
   user-select: none;
+}
+
+.logo__icon {
+  width: 0.7em;
+  height: 0.7em;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Mobile: due righe — [ POTI icon ] su riga 1, [ STUDIO ] su riga 2 */
+@media (max-width: 540px) {
+  .logo {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(2rem, 14vw, 3rem);
+    letter-spacing: 0.28em;
+    gap: 0 0.4em;
+    row-gap: 0.2em;
+  }
+
+  .logo__word:first-child { order: 0; }
+  .logo__icon             { order: 1; width: 0.75em; height: 0.75em; }
+  .logo__word:last-child  { order: 2; width: 100%; text-align: center; }
 }
 
 /* ═══════════════════════════════════════
@@ -139,11 +169,12 @@ ul {
 /* Dropdown list */
 .products-dropdown {
   position: absolute;
-  top: calc(100% + 1rem);
+  top: 100%;
   left: 50%;
   transform: translateX(-50%) translateY(-6px);
   min-width: 150px;
   text-align: center;
+  padding-top: 1rem; /* colma il gap visivo senza interrompere l'hover */
 
   opacity: 0;
   pointer-events: none;
@@ -178,37 +209,40 @@ ul {
 }
 
 /* ═══════════════════════════════════════
-   OVERLAY PANEL — About / Contact
-   Appears at the TOP of the viewport
+   OVERLAY — backdrop + panel separati
+   backdrop  z-index 50  — oscura lo sfondo
+   main      z-index 10  — nav sempre cliccabile
+   panel     z-index 200 — sopra tutto
 ════════════════════════════════════════ */
-.overlay {
+
+/* Backdrop: oscura lo sfondo, NON copre i bottoni */
+.overlay-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 50;
   pointer-events: none;
-
-  /* Background dim — fades in */
   background: rgba(14, 14, 14, 0);
   transition: background var(--dur) var(--ease);
 }
 
-.overlay.is-open {
+.overlay-backdrop.is-open {
   pointer-events: auto;
   background: rgba(14, 14, 14, 0.72);
 }
 
-/* Inner panel — slides down from top */
-.overlay::before {
-  content: '';
-  position: absolute;
+/* Panel: scende dall'alto, sopra tutto */
+.overlay-panel {
+  position: fixed;
   top: 0; left: 0; right: 0;
-  height: 0;                     /* grows to 260px when open */
+  z-index: 200;
+  height: 0;
+  overflow: hidden;
   background: #141414;
   border-bottom: 1px solid var(--border);
   transition: height 300ms var(--ease);
 }
 
-.overlay.is-open::before {
+.overlay-panel.is-open {
   height: 260px;
 }
 
@@ -220,14 +254,12 @@ ul {
   font-size: 1.1rem;
   color: var(--fg-dim);
   line-height: 1;
-  z-index: 2;
   transition: color var(--dur) var(--ease);
-
   opacity: 0;
   pointer-events: none;
 }
 
-.overlay.is-open .overlay__close {
+.overlay-panel.is-open .overlay__close {
   opacity: 1;
   pointer-events: auto;
   transition-delay: 80ms;
@@ -247,15 +279,13 @@ ul {
   align-items: center;
   justify-content: center;
   gap: 1.4rem;
-  z-index: 1;
-
   opacity: 0;
   pointer-events: none;
   transition: opacity 200ms var(--ease);
   transition-delay: 0ms;
 }
 
-.overlay.is-open .overlay__content.is-active {
+.overlay-panel.is-open .overlay__content.is-active {
   opacity: 1;
   pointer-events: auto;
   transition-delay: 140ms;
@@ -321,7 +351,7 @@ ul {
     gap: 2rem;
   }
 
-  .overlay.is-open::before {
+  .overlay-panel.is-open {
     height: 300px;
   }
 
